@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Product } from "../types";
 import { PRODUCTS, CATEGORIES } from "../data";
-import { Wheat, Coffee, Sparkles, Scale, Package, MapPin, CheckCircle2, ChevronRight, Info } from "lucide-react";
+import { Package, MapPin, Scale, Check, ArrowRight, FileCheck, Layers } from "lucide-react";
 
 interface ProductsProps {
   onSelectProduct: (product: Product) => void;
@@ -9,206 +9,205 @@ interface ProductsProps {
 
 export default function Products({ onSelectProduct }: ProductsProps) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const filteredProducts = activeCategory === "all"
-    ? PRODUCTS
-    : PRODUCTS.filter(p => p.category === activeCategory);
-
-  const getCategoryIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Wheat":
-        return <Wheat className="h-4 w-4" />;
-      case "Coffee":
-        return <Coffee className="h-4 w-4" />;
-      case "Sparkles":
-        return <Sparkles className="h-4 w-4" />;
-      default:
-        return <Wheat className="h-4 w-4" />;
-    }
-  };
+  const filteredProducts = PRODUCTS.filter((p) => {
+    const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+    const matchesSearch =
+      searchQuery === "" ||
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.sectorName.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   return (
-    <section id="productos" className="py-24 bg-neutral-light relative">
-      {/* Decorative subtle texture */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-green-light/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="productos" className="py-20 bg-slate-50 min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-mono font-bold tracking-widest text-brand-gold-dark uppercase bg-brand-gold/10 px-3.5 py-1.5 rounded-full">
-            Catálogo Seleccionado
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-green-dark mt-4 tracking-tight">
-            Nuestros Insumos Estrella
+        <div className="max-w-3xl mb-12 text-left space-y-3">
+          <div className="text-xs font-semibold tracking-wider text-amber-700 uppercase">
+            <span>Catálogo B2B de Distribución</span>
+            <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+            <span>4 Sectores Productivos</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+            Insumos y materias primas para la industria y el comercio
           </h2>
-          <p className="text-neutral-600 mt-4 font-light text-base sm:text-lg">
-            Seleccionamos únicamente un puñado de productores globales que cumplen con rigurosos controles de calidad para garantizar la consistencia en tu menú.
+          <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
+            Consulte las especificaciones técnicas, presentaciones institucionales y volúmenes mínimos de despacho para gastronomía, higiene industrial, dermocosmética de grooming y manufactura.
           </p>
         </div>
 
-        {/* Categories Bar */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          <button
-            onClick={() => setActiveCategory("all")}
-            className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-              activeCategory === "all"
-                ? "bg-brand-green-primary text-white shadow-md shadow-brand-green-primary/10"
-                : "bg-white text-neutral-600 hover:bg-brand-green-light hover:text-brand-green-primary border border-brand-green-light/60"
-            }`}
-            style={{ minHeight: "40px" }}
-            id="cat-all"
-          >
-            Todos los Insumos
-          </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center space-x-2 cursor-pointer ${
-                activeCategory === cat.id
-                  ? "bg-brand-green-primary text-white shadow-md shadow-brand-green-primary/10"
-                  : "bg-white text-neutral-600 hover:bg-brand-green-light hover:text-brand-green-primary border border-brand-green-light/60"
-              }`}
-              style={{ minHeight: "40px" }}
-              id={`cat-${cat.id}`}
-            >
-              {getCategoryIcon(cat.icon)}
-              <span>{cat.name}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        {/* Filter Bar & Search */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
           
-          {/* ========================================== */}
-          {/* PRODUCT CARD 1: ARROZ PARA SUSHI (ACTIVE)  */}
-          {/* ========================================== */}
-          {filteredProducts.map((product) => {
-            const isSushi = product.id === "arroz-sushi-premium";
+          {/* Segmented control for sectors */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/80 rounded-xl">
+            <button
+              onClick={() => setActiveCategory("all")}
+              className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                activeCategory === "all"
+                  ? "bg-white text-slate-950 shadow-xs font-semibold"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+              id="filter-all"
+            >
+              Todos ({PRODUCTS.length})
+            </button>
+            {CATEGORIES.map((cat) => {
+              const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    activeCategory === cat.id
+                      ? "bg-white text-slate-950 shadow-xs font-semibold"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                  id={`filter-${cat.id}`}
+                >
+                  {cat.shortName} ({count})
+                </button>
+              );
+            })}
+          </div>
 
-            return (
-              <div
-                key={product.id}
-                className={`flex flex-col bg-white rounded-2xl border transition-all duration-300 relative overflow-hidden ${
-                  product.isAvailable
-                    ? "border-brand-green-light shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-brand-gold/40"
-                    : "border-neutral-200 bg-neutral-50/50 opacity-90 hover:opacity-100"
-                }`}
-                id={`product-card-${product.id}`}
+          {/* Quick search input */}
+          <div className="relative w-full md:w-72">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Buscar por insumo o sector..."
+              className="w-full px-4 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-slate-400 text-slate-800 placeholder-slate-400"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
               >
-                {/* Product Badge */}
-                <div className="absolute top-4 right-4 z-20">
-                  {product.isAvailable ? (
-                    <span className="bg-emerald-100 text-emerald-800 text-[10px] font-mono tracking-wider uppercase font-bold px-3 py-1 rounded-full border border-emerald-200">
-                      Disponible
-                    </span>
-                  ) : (
-                    <span className="bg-brand-gold/20 text-brand-gold-dark text-[10px] font-mono tracking-wider uppercase font-bold px-3 py-1 rounded-full border border-brand-gold/30">
-                      Próximamente
-                    </span>
-                  )}
-                </div>
-
-                {/* Product Image */}
-                <div className="relative h-64 w-full bg-neutral-100 overflow-hidden">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-4 left-4 text-white">
-                    <span className="text-[10px] font-mono tracking-wider text-brand-gold uppercase font-bold">
-                      {CATEGORIES.find(c => c.id === product.category)?.name || "Insumo"}
-                    </span>
-                    <h3 className="text-lg font-serif font-bold mt-1 tracking-tight drop-shadow-sm">
-                      {product.name}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    {/* Description */}
-                    <p className="text-sm text-neutral-600 font-light leading-relaxed">
-                      {product.description}
-                    </p>
-
-                    {/* Features Specifications */}
-                    <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-100 space-y-2.5 text-xs">
-                      <div className="flex items-center space-x-2 text-neutral-700">
-                        <MapPin className="h-4 w-4 text-brand-gold-dark shrink-0" />
-                        <span className="font-medium text-neutral-500">Origen:</span>
-                        <span className="text-neutral-900 font-normal">{product.origin}</span>
-                      </div>
-                      <div className="flex items-center space-x-2 text-neutral-700">
-                        <Package className="h-4 w-4 text-brand-gold-dark shrink-0" />
-                        <span className="font-medium text-neutral-500">Presentación:</span>
-                        <span className="text-neutral-900 font-normal">{product.packaging}</span>
-                      </div>
-                      <div className="flex items-center space-x-2 text-neutral-700">
-                        <Scale className="h-4 w-4 text-brand-gold-dark shrink-0" />
-                        <span className="font-medium text-neutral-500">Ped. Mínimo:</span>
-                        <span className="text-neutral-900 font-normal">{product.minOrder}</span>
-                      </div>
-                    </div>
-
-                    {/* Benefits List */}
-                    <div className="space-y-2 pt-2">
-                      <span className="text-xs font-mono font-bold uppercase text-brand-green-primary tracking-wider flex items-center">
-                        Ventajas para el Chef
-                      </span>
-                      <ul className="space-y-2">
-                        {product.benefits.map((benefit, idx) => (
-                          <li key={idx} className="flex items-start space-x-2.5 text-xs text-neutral-600">
-                            <CheckCircle2 className="h-4 w-4 text-brand-green-primary shrink-0 mt-0.5" />
-                            <span className="font-light leading-snug">{benefit}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Actions Area */}
-                  <div className="pt-6 border-t border-neutral-100 mt-6">
-                    {product.isAvailable ? (
-                      <button
-                        onClick={() => onSelectProduct(product)}
-                        className="w-full bg-brand-green-primary hover:bg-brand-green-dark text-white hover:text-brand-gold font-semibold py-3.5 px-4 rounded-xl text-sm transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-brand-green-primary/5 flex items-center justify-center space-x-2 cursor-pointer"
-                        style={{ minHeight: "44px" }}
-                        id={`btn-cotizar-${product.id}`}
-                      >
-                        <span>Cotizar Muestras / Compra</span>
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    ) : (
-                      <div className="space-y-3">
-                        <button
-                          onClick={() => onSelectProduct(product)}
-                          className="w-full bg-neutral-100 hover:bg-brand-green-light text-neutral-500 hover:text-brand-green-primary font-medium py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center space-x-2 border border-dashed border-neutral-300 hover:border-brand-green-primary/30 cursor-pointer"
-                          style={{ minHeight: "44px" }}
-                          id={`btn-info-${product.id}`}
-                        >
-                          <Info className="h-4 w-4" />
-                          <span>Me interesa este insumo</span>
-                        </button>
-                        <p className="text-[10px] text-center text-neutral-400 font-mono italic">
-                          Próxima liberación de cupos de importación.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-
+                Limpiar
+              </button>
+            )}
+          </div>
         </div>
+
+        {/* Product Cards Grid */}
+        {filteredProducts.length === 0 ? (
+          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 max-w-md mx-auto my-12">
+            <Layers className="h-8 w-8 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-slate-900">No se encontraron insumos</h3>
+            <p className="text-xs text-slate-500 mt-1">Intenta con otro término o selecciona otra categoría.</p>
+            <button
+              onClick={() => {
+                setActiveCategory("all");
+                setSearchQuery("");
+              }}
+              className="mt-4 px-4 py-2 text-xs font-semibold text-slate-900 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors cursor-pointer"
+            >
+              Restablecer Filtros
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {filteredProducts.map((product) => {
+              return (
+                <div
+                  key={product.id}
+                  className="bg-white rounded-xl border border-slate-200 flex flex-col justify-between overflow-hidden hover:border-slate-300 transition-colors shadow-xs"
+                  id={`product-card-${product.id}`}
+                >
+                  <div>
+                    {/* Visual Media Slot with Fallback */}
+                    <div className="relative aspect-4/3 w-full bg-slate-100 overflow-hidden">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full h-full object-cover object-center"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                      
+                      {/* Quiet Unboxed Metadata on Bottom Overlay */}
+                      <div className="absolute bottom-3 left-4 right-4 text-white">
+                        <div className="text-[11px] font-medium text-amber-300 tracking-wide">
+                          <span>{product.sectorName}</span>
+                          <span className="mx-1.5 opacity-60">·</span>
+                          <span>{product.origin}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="p-5 space-y-4 text-left">
+                      
+                      {/* Title */}
+                      <h3 className="text-base font-semibold text-slate-900 leading-snug">
+                        {product.name}
+                      </h3>
+
+                      {/* Description */}
+                      <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                        {product.description}
+                      </p>
+
+                      {/* Technical Specs Compact Box */}
+                      <div className="bg-slate-50 rounded-lg p-3 border border-slate-100 space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between text-slate-600">
+                          <span className="text-slate-500 flex items-center gap-1.5">
+                            <Package className="h-3.5 w-3.5 text-slate-400" />
+                            Presentación:
+                          </span>
+                          <span className="font-medium text-slate-800 text-right">{product.packaging}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-slate-600">
+                          <span className="text-slate-500 flex items-center gap-1.5">
+                            <Scale className="h-3.5 w-3.5 text-slate-400" />
+                            Pedido Mínimo:
+                          </span>
+                          <span className="font-medium text-slate-800 text-right">{product.minOrder}</span>
+                        </div>
+                      </div>
+
+                      {/* Key Industrial / Operational Advantages */}
+                      <div className="space-y-1.5 pt-1">
+                        <span className="text-[11px] font-semibold text-slate-700 uppercase tracking-wide block">
+                          Ventajas Técnicas
+                        </span>
+                        <ul className="space-y-1">
+                          {product.benefits.slice(0, 3).map((benefit, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-xs text-slate-600">
+                              <Check className="h-3.5 w-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                              <span className="leading-snug">{benefit}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  {/* Card Action Footer */}
+                  <div className="p-5 pt-0">
+                    <button
+                      onClick={() => onSelectProduct(product)}
+                      className="w-full bg-slate-900 hover:bg-emerald-950 text-white font-medium py-3 px-4 rounded-lg text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      style={{ minHeight: "44px" }}
+                      id={`btn-cotizar-${product.id}`}
+                    >
+                      <FileCheck className="h-4 w-4 text-amber-400" />
+                      <span>Cotizar Insumo / Pedir Ficha Técnica</span>
+                      <ArrowRight className="h-3.5 w-3.5 ml-auto" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
       </div>
     </section>

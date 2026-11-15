@@ -1,6 +1,6 @@
 {
   "name": "INTERA Conexión Gastronómica",
-  "description": "Plataforma premium de INTERA para el suministro exclusivo de materias primas seleccionadas a restaurantes de alta cocina.",
+  "description": "Distribución comercial de insumos para la industria en general, materias primas gastronómicas (sushi y café), limpieza y desinfección, y cosméticos para pet grooming.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,88 +1,102 @@
-import { Award, HeartHandshake, Eye, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Truck, BarChart3, Building2, CheckCircle2 } from "lucide-react";
 
 export default function AboutUs() {
   const pillars = [
     {
-      icon: <Award className="h-6 w-6 text-brand-gold" />,
-      title: "Control de Selección Riguroso",
-      description: "Cada lote de materia prima pasa por pruebas sensoriales y de humedad antes del empaque, asegurando que solo llegue a tu cocina lo mejor del mercado mundial.",
+      icon: <ShieldCheck className="h-5 w-5 text-amber-600" />,
+      title: "Control Analítico & Fichas Técnicas",
+      description: "Cada insumo —desde materias primas gastronómicas de grano hasta amonios cuaternarios y fórmulas cosméticas de grooming— cuenta con trazabilidad de origen y certificado técnico por lote.",
     },
     {
-      icon: <Eye className="h-6 w-6 text-brand-gold" />,
-      title: "Transparencia y Trazabilidad",
-      description: "Conocemos el nombre del agricultor, la altitud de la cosecha y las condiciones de transporte. Compartimos esta historia contigo para que puedas transmitírsela a tus comensales.",
+      icon: <Truck className="h-5 w-5 text-amber-600" />,
+      title: "Logística y Despachos Programados",
+      description: "Operamos con infraestructura de almacenamiento y distribución ágil para garantizar continuidad operativa a industrias, cadenas de restaurantes, laboratorios y distribuidoras.",
     },
     {
-      icon: <HeartHandshake className="h-6 w-6 text-brand-gold" />,
-      title: "Alianzas de Suministro Exclusivas",
-      description: "No somos solo un proveedor; somos tu socio estratégico. Ofrecemos contratos de volumen fijo anual para blindarte de las fluctuaciones de precio y la escasez del mercado.",
+      icon: <BarChart3 className="h-5 w-5 text-amber-600" />,
+      title: "Escalabilidad & Contratos de Suministro",
+      description: "Estructuramos acuerdos de volumen fijo anual y entregas periódicas para blindar a nuestros clientes institucionales de la volatilidad de precios y desabastecimiento.",
     },
   ];
 
   return (
-    <section id="nosotros" className="py-24 bg-brand-green-dark text-white relative overflow-hidden">
-      {/* Background elegant circles */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-brand-green-primary/30 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="nosotros" className="py-20 bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          {/* Narrative copy */}
-          <div className="lg:col-span-6 space-y-6">
-            <span className="text-xs font-mono font-bold tracking-widest text-brand-gold uppercase bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full">
-              Sobre Nosotros
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-              Compromiso absoluto con el <br />
-              <span className="font-serif italic text-brand-gold font-normal">éxito de tu menú.</span>
+          {/* Narrative Column */}
+          <div className="lg:col-span-6 space-y-6 text-left">
+            <div className="text-xs font-semibold tracking-wider text-amber-700 uppercase">
+              <span>Sobre INTERA</span>
+              <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+              <span>Distribución Comercial B2B</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
+              Articulamos la cadena de valor entre los fabricantes y la industria.
             </h2>
-            <p className="text-neutral-300 font-light text-base sm:text-lg leading-relaxed">
-              Fundada por apasionados de la gastronomía y expertos en comercio exterior, nuestra distribuidora nació para cerrar la brecha entre los campos de cultivo más finos del planeta y las cocinas profesionales más exigentes.
-            </p>
-            <p className="text-neutral-400 font-light text-sm sm:text-base leading-relaxed">
-              Entendemos que en la alta cocina, un ingrediente que varíe un 5% de textura o humedad puede arruinar una receta que costó años perfeccionar. Por eso, no vendemos a volumen masivo; atendemos a una red seleccionada de restaurantes que ponen la excelencia por encima de todo.
+
+            <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
+              En INTERA consolidamos la distribución comercial de insumos estratégicos. Nuestra operación abarca desde materias primas gastronómicas de alta precisión (arroz Koshihikari y café de especialidad), soluciones químicas certificadas para higiene y desinfección, dermocosmética veterinaria para pet grooming, hasta empaques y suministros para la industria manufacturera.
             </p>
 
-            {/* Quick stats panel */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <p className="text-sm text-slate-600 font-normal leading-relaxed">
+              No nos limitamos a un único rubro: entendemos los rigurosos estándares normativos de cada sector. Ya sea en inocuidad alimentaria (HACCP), bioseguridad sanitaria hospitalaria o cuidado dérmico veterinario, suministramos con respaldo documental y compromiso ético.
+            </p>
+
+            {/* Quick Proof Metrics */}
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200">
               <div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">50+</span>
-                <p className="text-[11px] text-neutral-400 font-mono uppercase tracking-wider mt-1">Restaurantes Aliados</p>
+                <span className="text-2xl sm:text-3xl font-bold text-slate-900 block tabular-nums">4</span>
+                <span className="text-xs text-slate-500 font-medium mt-1 block">Líneas de Negocio</span>
               </div>
               <div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">100%</span>
-                <p className="text-[11px] text-neutral-400 font-mono uppercase tracking-wider mt-1">Trazabilidad</p>
+                <span className="text-2xl sm:text-3xl font-bold text-slate-900 block tabular-nums">100%</span>
+                <span className="text-xs text-slate-500 font-medium mt-1 block">Trazabilidad Técnica</span>
               </div>
               <div>
-                <span className="font-serif text-3xl sm:text-4xl font-bold text-brand-gold">0%</span>
-                <p className="text-[11px] text-neutral-400 font-mono uppercase tracking-wider mt-1">Fallas de Abasto</p>
+                <span className="text-2xl sm:text-3xl font-bold text-slate-900 block tabular-nums">Bogotá</span>
+                <span className="text-xs text-slate-500 font-medium mt-1 block">Calle 100 # 11 - 41</span>
               </div>
             </div>
           </div>
 
-          {/* Pillars Bento layout */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Pillars Column */}
+          <div className="lg:col-span-6 space-y-4">
             {pillars.map((pillar, index) => (
               <div 
                 key={index} 
-                className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-gold/30 rounded-2xl p-6 transition-all duration-300 flex items-start space-x-5"
+                className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-left space-y-2 hover:border-slate-300 transition-colors"
                 id={`about-pillar-${index}`}
               >
-                <div className="bg-white/5 p-3.5 rounded-xl border border-white/5 text-brand-gold shrink-0 mt-1">
-                  {pillar.icon}
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-serif text-lg font-bold text-brand-gold">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-white rounded-lg border border-slate-200 shrink-0">
+                    {pillar.icon}
+                  </div>
+                  <h3 className="text-sm font-semibold text-slate-900">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-neutral-300 font-light leading-relaxed">
-                    {pillar.description}
-                  </p>
                 </div>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal pl-11">
+                  {pillar.description}
+                </p>
               </div>
             ))}
+
+            {/* Operational Location Card */}
+            <div className="bg-slate-900 text-white rounded-xl p-5 text-left space-y-2">
+              <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                <Building2 className="h-4 w-4" />
+                <span>Sede y Centro de Despachos</span>
+              </div>
+              <p className="text-xs text-slate-300">
+                Ubicados en <strong className="text-white">Calle 100 # 11 - 41</strong>, Bogotá. Despachos locales e intermunicipales programados.
+              </p>
+              <div className="pt-2 text-xs text-slate-400 font-mono">
+                Línea comercial: +57 311 5246939 · interaconexion@gmail.com
+              </div>
+            </div>
           </div>
 
         </div>

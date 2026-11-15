@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, Wheat } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 interface HeaderProps {
   activeTab: string;
@@ -14,77 +14,70 @@ export default function Header({ activeTab, setActiveTab, onOpenQuote }: HeaderP
 
   const navItems = [
     { label: "Inicio", id: "inicio" },
-    { label: "Productos", id: "productos" },
+    { label: "Catálogo", id: "productos" },
+    { label: "Sectores", id: "sectores" },
     { label: "Nosotros", id: "nosotros" },
     { label: "Contacto", id: "contacto" },
   ];
 
+  const handleNavClick = (tabId: string) => {
+    setActiveTab(tabId);
+    setIsOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <header className="fixed top-0 left-0 w-full z-40 bg-white/95 backdrop-blur-md border-b border-brand-green-light transition-all duration-300 shadow-sm">
+    <header className="fixed top-0 left-0 w-full z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-colors shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
+        <div className="flex justify-between items-center h-20 gap-8">
+          
+          {/* Zone 1: Wordmark (Single clean element) */}
           <button
-            onClick={() => {
-              setActiveTab("inicio");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="flex items-center space-x-3 group text-left cursor-pointer"
+            onClick={() => handleNavClick("inicio")}
+            className="text-2xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-emerald-800 transition-colors cursor-pointer text-left"
             id="header-logo-link"
           >
-            <div className="bg-brand-green-primary text-brand-gold p-2 rounded-lg transition-transform duration-300 group-hover:scale-105">
-              <Wheat className="h-6 w-6" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-brand-green-dark">
-                INTERA
-              </span>
-              <span className="text-[10px] font-mono tracking-[0.1em] text-brand-gold-dark uppercase font-semibold">
-                Conexión Gastronómica
-              </span>
-            </div>
+            INTERA
           </button>
 
-          {/* Desktop Navigation Tabs */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          {/* Zone 2: Clean single-line nav links */}
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => {
-                  setActiveTab(item.id);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className={`text-sm font-medium transition-all relative py-2 cursor-pointer ${
+                onClick={() => handleNavClick(item.id)}
+                className={`whitespace-nowrap shrink-0 transition-colors py-1 relative cursor-pointer ${
                   activeTab === item.id
-                    ? "text-brand-green-primary font-semibold"
-                    : "text-neutral-500 hover:text-brand-green-primary"
+                    ? "text-emerald-900 font-semibold"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
                 id={`nav-${item.id}`}
               >
                 <span>{item.label}</span>
                 {activeTab === item.id && (
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-gold rounded-full" />
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-amber-600 rounded-full" />
                 )}
               </button>
             ))}
           </nav>
 
-          {/* Call to Action Button */}
-          <div className="hidden md:flex items-center">
+          {/* Zone 3: Single primary action */}
+          <div className="hidden md:flex items-center shrink-0">
             <button
               onClick={onOpenQuote}
-              className="bg-brand-green-primary hover:bg-brand-green-dark text-white hover:text-brand-gold font-medium px-5 py-2.5 rounded-lg text-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-green-primary/10 border border-transparent hover:border-brand-gold/30 cursor-pointer"
+              className="px-5 py-2.5 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-emerald-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5"
               id="cta-cotizar-header"
             >
-              Cotizar Insumos
+              <span>Solicitar Cotización</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center">
             <button
               onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-brand-green-primary hover:bg-brand-green-light focus:outline-none transition-colors"
+              className="p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
               aria-expanded={isOpen}
               id="mobile-menu-btn"
               style={{ minHeight: "44px", minWidth: "44px" }}
@@ -98,20 +91,16 @@ export default function Header({ activeTab, setActiveTab, onOpenQuote }: HeaderP
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-brand-green-light animate-fade-in">
-          <div className="px-2 pt-2 pb-4 space-y-1 sm:px-3 shadow-inner">
+        <div className="md:hidden bg-white border-b border-slate-200">
+          <div className="px-4 pt-2 pb-6 space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => {
-                  setIsOpen(false);
-                  setActiveTab(item.id);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className={`w-full text-left block px-4 py-3 rounded-md text-base font-medium transition-colors cursor-pointer ${
+                onClick={() => handleNavClick(item.id)}
+                className={`w-full text-left block px-3 py-3 text-sm font-medium rounded-md transition-colors cursor-pointer ${
                   activeTab === item.id
-                    ? "bg-brand-green-light text-brand-green-primary font-bold border-l-4 border-brand-gold"
-                    : "text-neutral-700 hover:bg-brand-green-light hover:text-brand-green-primary"
+                    ? "bg-slate-100 text-slate-950 font-semibold"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
                 style={{ minHeight: "44px" }}
                 id={`mobile-nav-${item.id}`}
@@ -119,17 +108,18 @@ export default function Header({ activeTab, setActiveTab, onOpenQuote }: HeaderP
                 {item.label}
               </button>
             ))}
-            <div className="pt-4 pb-2 px-4">
+            <div className="pt-3">
               <button
                 onClick={() => {
                   setIsOpen(false);
                   onOpenQuote();
                 }}
-                className="w-full bg-brand-green-primary hover:bg-brand-green-dark text-white text-center font-medium py-3 px-4 rounded-lg block text-sm transition-colors cursor-pointer"
+                className="w-full bg-slate-900 hover:bg-emerald-900 text-white font-medium py-3 px-4 rounded-lg text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
                 style={{ minHeight: "44px" }}
                 id="cta-cotizar-mobile"
               >
-                Cotizar Insumos
+                <span>Solicitar Cotización</span>
+                <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>
           </div>

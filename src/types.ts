@@ -1,28 +1,32 @@
 export interface Product {
   id: string;
   name: string;
-  category: string;
+  category: "gastronomia" | "limpieza" | "grooming" | "industria";
+  sectorName: string;
   description: string;
   benefits: string[];
   image: string;
   origin: string;
-  moisture?: string;
-  purity?: string;
   packaging: string;
   minOrder: string;
+  technicalSpecs?: { label: string; value: string }[];
+  priceEstimate?: { pricePerUnit: number; unitName: string };
   isAvailable: boolean;
 }
 
 export interface Category {
-  id: string;
+  id: "gastronomia" | "limpieza" | "grooming" | "industria";
   name: string;
+  shortName: string;
   description: string;
+  tagline: string;
   icon: string;
 }
 
 export interface QuoteRequest {
-  restaurantName: string;
+  companyName: string;
   contactName: string;
+  sector: string;
   phone: string;
   email: string;
   product: string;

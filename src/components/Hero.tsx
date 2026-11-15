@@ -1,99 +1,105 @@
-import { ChevronRight, ShieldCheck, Truck, Star } from "lucide-react";
+import { ArrowRight, Box, Sparkles, Building2, ShieldCheck } from "lucide-react";
+import heroIndustrialSupplyImg from "../assets/images/hero_industrial_supply_1792779360059.jpg";
 
 interface HeroProps {
   onExploreProducts: () => void;
+  onExploreSectors: () => void;
 }
 
-export default function Hero({ onExploreProducts }: HeroProps) {
+export default function Hero({ onExploreProducts, onExploreSectors }: HeroProps) {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center pt-20 bg-brand-green-dark overflow-hidden">
-      {/* Background Image with Dark overlay */}
+    <section id="inicio" className="relative bg-slate-950 text-white overflow-hidden">
+      {/* Background Hero Photography with Scrim */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_ingredients_1784079918984.jpg"
-          alt="Ingredientes gastronómicos premium en fondo oscuro"
-          className="w-full h-full object-cover object-center opacity-40 scale-105 transition-transform duration-10000 ease-out"
+          src={heroIndustrialSupplyImg}
+          alt="Centro de distribución y almacenamiento de insumos comerciales e industriales INTERA"
+          className="w-full h-full object-cover object-center opacity-30 scale-100"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-green-dark via-brand-green-dark/95 to-transparent md:bg-gradient-to-r" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-green-dark via-transparent to-brand-green-dark/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Main Copy */}
-          <div className="lg:col-span-8 space-y-8 text-left">
-            <div className="inline-flex items-center space-x-2 bg-brand-gold/15 border border-brand-gold/30 px-3 py-1.5 rounded-full">
-              <Star className="h-4 w-4 text-brand-gold fill-brand-gold" />
-              <span className="text-xs font-mono font-semibold tracking-wider text-brand-gold uppercase">
-                Socios de los mejores chefs de la región
-              </span>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 md:pt-36 md:pb-28">
+        <div className="max-w-3xl space-y-8 text-left">
+          
+          {/* Subtle Editorial Kicker (No pills) */}
+          <div className="text-xs font-medium tracking-wide text-amber-400 uppercase">
+            <span>Distribución Comercial B2B</span>
+            <span className="mx-2 text-slate-500" aria-hidden="true">·</span>
+            <span>Abastecimiento Multidisciplinario</span>
+          </div>
+
+          {/* Headline with text-wrap: balance */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] [text-wrap:balance]">
+            Distribución estratégica de insumos para la industria y el comercio.
+          </h1>
+
+          {/* Value proposition paragraph */}
+          <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+            Suministramos materias primas de precisión para gastronomía (arroz para sushi y café de especialidad), soluciones certificadas de limpieza y desinfección, formulaciones cosméticas para pet grooming y suministros para la industria en general.
+          </p>
+
+          {/* Action Row */}
+          <div className="flex flex-col sm:flex-row gap-4 pt-2">
+            <button
+              onClick={onExploreProducts}
+              className="px-6 py-3.5 text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              id="hero-explore-btn"
+              style={{ minHeight: "48px" }}
+            >
+              <span>Explorar Catálogo General</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={onExploreSectors}
+              className="px-6 py-3.5 text-sm font-semibold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              id="hero-sectors-btn"
+              style={{ minHeight: "48px" }}
+            >
+              <span>Ver Líneas de Negocio</span>
+            </button>
+          </div>
+
+          {/* 4 Pillars Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-slate-800 text-left">
+            <div>
+              <span className="text-xs font-semibold text-white block">Gastronomía & Grano</span>
+              <p className="text-xs text-slate-400 mt-1">Sushi Koshihikari & Café SCA +86</p>
             </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-none">
-              Materias primas <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-gold-dark font-serif italic font-normal">
-                premium
-              </span>{" "}
-              para alta cocina.
-            </h1>
-
-            <p className="max-w-2xl text-base sm:text-lg md:text-xl text-neutral-300 font-light leading-relaxed">
-              Abastecemos a restaurantes de primer nivel con insumos minuciosamente seleccionados de origen certificado. Aseguramos la consistencia y la excelencia que sus clientes esperan en cada mesa.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={onExploreProducts}
-                className="bg-brand-gold hover:bg-brand-gold-dark text-brand-green-dark font-semibold px-8 py-4 rounded-xl text-base transition-all duration-300 hover:scale-[1.02] flex items-center justify-center space-x-2 shadow-lg shadow-brand-gold/10 cursor-pointer"
-                id="hero-explore-btn"
-                style={{ minHeight: "48px" }}
-              >
-                <span>Ver Catálogo</span>
-                <ChevronRight className="h-5 w-5" />
-              </button>
-              <a
-                href="#nosotros"
-                className="bg-white/5 hover:bg-white/10 text-white font-medium px-8 py-4 rounded-xl text-base transition-all duration-300 border border-white/10 hover:border-brand-gold/40 flex items-center justify-center space-x-2"
-                style={{ minHeight: "48px" }}
-                id="hero-learn-more"
-              >
-                <span>Nuestro Compromiso</span>
-              </a>
+            <div>
+              <span className="text-xs font-semibold text-white block">Limpieza & Desinfección</span>
+              <p className="text-xs text-slate-400 mt-1">Grado hospitalario y alimentario</p>
             </div>
+            <div>
+              <span className="text-xs font-semibold text-white block">Cosmética Grooming</span>
+              <p className="text-xs text-slate-400 mt-1">Dermocosmética profesional pet</p>
+            </div>
+            <div>
+              <span className="text-xs font-semibold text-white block">Industria General</span>
+              <p className="text-xs text-slate-400 mt-1">Empaques, resinas & alcoholes</p>
+            </div>
+          </div>
 
-            {/* Value Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/10">
-              <div className="flex items-start space-x-3">
-                <div className="bg-brand-gold/10 p-2.5 rounded-lg text-brand-gold mt-1">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white tracking-wide">Origen Certificado</h4>
-                  <p className="text-xs text-neutral-400 font-light mt-0.5">Trazabilidad absoluta del campo al plato.</p>
-                </div>
-              </div>
+        </div>
+      </div>
 
-              <div className="flex items-start space-x-3">
-                <div className="bg-brand-gold/10 p-2.5 rounded-lg text-brand-gold mt-1">
-                  <Truck className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white tracking-wide">Logística Eficiente</h4>
-                  <p className="text-xs text-neutral-400 font-light mt-0.5">Entregas programadas con puntualidad garantizada.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-3">
-                <div className="bg-brand-gold/10 p-2.5 rounded-lg text-brand-gold mt-1">
-                  <Star className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white tracking-wide">Consistencia Garantizada</h4>
-                  <p className="text-xs text-neutral-400 font-light mt-0.5">El mismo estándar en cada despacho, siempre.</p>
-                </div>
-              </div>
+      {/* Verified Logistics Trust Strip */}
+      <div className="relative z-10 border-t border-slate-800 bg-slate-900/90 py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-y-4 gap-x-8 text-xs text-slate-400">
+            <div className="flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-amber-400 shrink-0" />
+              <span>Sede Central: <strong className="text-slate-200 font-medium">Calle 100 # 11 - 41</strong></span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0" />
+              <span>Atención Comercial: <strong className="text-slate-200 font-medium">+57 311 5246939</strong></span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Box className="h-4 w-4 text-amber-400 shrink-0" />
+              <span>Ventas B2B: <strong className="text-slate-200 font-medium">interaconexion@gmail.com</strong></span>
             </div>
           </div>
         </div>
