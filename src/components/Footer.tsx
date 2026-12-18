@@ -1,164 +1,105 @@
-import { Phone, Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { NAV_WHATSAPP_URL } from "../data";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+} from "./SocialIcons";
+import BrandLogo from "./BrandLogo";
 
-interface FooterProps {
-  setActiveTab?: (tab: string) => void;
-}
+const FOOTER_LINKS = [
+  { label: "Líneas de distribución", href: "#lineas" },
+  { label: "Modelos de abastecimiento", href: "#abastecimiento" },
+  { label: "Por qué INTERA", href: "#por-que-intera" },
+  { label: "Contacto", href: "#contacto" },
+];
 
-export default function Footer({ setActiveTab }: FooterProps) {
-  const currentYear = new Date().getFullYear();
+const SOCIAL_CHANNELS = [
+  {
+    name: "WhatsApp",
+    href: NAV_WHATSAPP_URL,
+    icon: WhatsAppIcon,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: InstagramIcon,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/",
+    icon: TikTokIcon,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: FacebookIcon,
+  },
+];
 
-  const handleTabChange = (tabId: string) => {
-    if (setActiveTab) {
-      setActiveTab(tabId);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer id="contacto" className="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
-          
-          {/* Col 1: Wordmark & Corporate Mission */}
-          <div className="space-y-4 text-left">
-            <button
-              onClick={() => handleTabChange("inicio")}
-              className="text-xl font-bold tracking-tight text-white hover:text-amber-400 transition-colors cursor-pointer text-left block"
-            >
-              INTERA
-            </button>
-            <p className="text-xs text-slate-400 leading-relaxed font-normal">
-              Empresa de distribución comercial estratégica de insumos para la industria en general, bioseguridad, cosmética de grooming y materias primas gastronómicas de precisión.
-            </p>
-            <div className="text-xs text-slate-500 font-mono">
-              Distribución B2B · Suministro Institucional
+    <footer className="bg-[#0A2B31] text-white/80 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-8 border-b border-white/10">
+          {/* Marca */}
+          <div className="space-y-3 text-left max-w-md">
+            <div className="inline-flex items-center bg-white rounded-lg px-3.5 py-2">
+              <BrandLogo className="h-7 sm:h-8" />
             </div>
+            <p className="text-xs font-semibold text-white/90 tracking-wide">
+              INTERA — Distribución Comercial de Insumos Industriales • Colombia
+            </p>
+            <p className="text-xs text-white/65 leading-relaxed">
+              Conectamos industria, rendimiento y abastecimiento directo.
+            </p>
           </div>
 
-          {/* Col 2: Navigation Links */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase">
-              Navegación
-            </h4>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <button
-                  onClick={() => handleTabChange("inicio")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  Inicio
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleTabChange("productos")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  Catálogo de Insumos
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleTabChange("sectores")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  Sectores de Distribución
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleTabChange("nosotros")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  Sobre la Empresa
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => handleTabChange("contacto")}
-                  className="text-slate-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  Canales de Contacto
-                </button>
-              </li>
-            </ul>
-          </div>
+          {/* Enlaces rápidos */}
+          <nav
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+            aria-label="Enlaces del pie de página"
+          >
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-xs font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          {/* Col 3: Verified Sales & Contact */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase">
-              Ventas & Atención Comercial
-            </h4>
-            <ul className="space-y-3 text-xs">
-              <li className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-slate-500">Línea Comercial / WhatsApp:</span>
-                  <a 
-                    href="https://wa.me/573115246939" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="font-medium text-slate-200 hover:text-amber-400 transition-colors font-mono"
-                  >
-                    +57 311 5246939
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-slate-500">Correo Ventas:</span>
-                  <a 
-                    href="mailto:interaconexion@gmail.com" 
-                    className="font-medium text-slate-200 hover:text-amber-400 transition-colors font-mono break-all"
-                  >
-                    interaconexion@gmail.com
-                  </a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Verified Logistics & Address */}
-          <div className="space-y-4 text-left">
-            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase">
-              Sede & Despachos
-            </h4>
-            <ul className="space-y-3 text-xs">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-slate-500">Dirección Operativa:</span>
-                  <span className="text-slate-200 font-medium">
-                    Calle 100 # 11 - 41
-                  </span>
-                  <span className="block text-slate-500 text-[11px]">Bogotá D.C. — Cobertura Nacional</span>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-slate-500">Horario de Despachos:</span>
-                  <span className="text-slate-300">
-                    Lunes a Viernes: 07:00 AM - 05:00 PM
-                  </span>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Footer Bottom */}
-        <div className="flex flex-col sm:flex-row justify-between items-center pt-8 text-xs text-slate-500 gap-4">
-          <p>© {currentYear} INTERA. Distribución Comercial e Insumos Industriales. Todos los derechos reservados.</p>
-          <div className="flex items-center gap-4 text-slate-500">
-            <span>Calle 100 # 11 - 41</span>
-            <span aria-hidden="true">·</span>
-            <span>+57 311 5246939</span>
+          {/* Canales sociales discretos */}
+          <div className="flex items-center gap-2">
+            {SOCIAL_CHANNELS.map(({ name, href, icon: Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                title={name}
+                className="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-white/5 hover:bg-[#2E9E8F] text-white/80 hover:text-white border border-white/10 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E9E8F]"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
 
+        {/* Línea legal */}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/55">
+          <p className="tabular-nums">
+            © {year} INTERA. Todos los derechos reservados.
+          </p>
+          <p className="tabular-nums">
+            Ventas directas: +57 312 555 9990
+          </p>
+        </div>
       </div>
     </footer>
   );

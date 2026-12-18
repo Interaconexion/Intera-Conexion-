@@ -1,107 +1,107 @@
-import { ArrowRight, Box, Sparkles, Building2, ShieldCheck } from "lucide-react";
-import heroIndustrialSupplyImg from "../assets/images/hero_industrial_supply_1792779360059.jpg";
+import { ArrowDown } from "lucide-react";
+import {
+  HERO_CATALOG_WHATSAPP_URL,
+  HERO_IMAGE,
+  TARGET_SECTORS,
+} from "../data";
+import { WhatsAppIcon } from "./SocialIcons";
 
-interface HeroProps {
-  onExploreProducts: () => void;
-  onExploreSectors: () => void;
-}
-
-export default function Hero({ onExploreProducts, onExploreSectors }: HeroProps) {
+export default function Hero() {
   return (
-    <section id="inicio" className="relative bg-slate-950 text-white overflow-hidden">
-      {/* Background Hero Photography with Scrim */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroIndustrialSupplyImg}
-          alt="Centro de distribución y almacenamiento de insumos comerciales e industriales INTERA"
-          className="w-full h-full object-cover object-center opacity-30 scale-100"
-          referrerPolicy="no-referrer"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40" />
-      </div>
+    <section
+      id="inicio"
+      className="bg-[#F7F9FA] border-b border-[#0E3B43]/10"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Columna izquierda: Propuesta de valor */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-left">
+            <p className="text-xs font-semibold tracking-[0.06em] text-[#237F73]">
+              <span>Intera Conexión</span>
+              <span className="mx-2 text-[#5C6F73]/50" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#5C6F73] font-medium">
+                Distribución Comercial en Colombia
+              </span>
+            </p>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 md:pt-36 md:pb-28">
-        <div className="max-w-3xl space-y-8 text-left">
-          
-          {/* Subtle Editorial Kicker (No pills) */}
-          <div className="text-xs font-medium tracking-wide text-amber-400 uppercase">
-            <span>Distribución Comercial B2B</span>
-            <span className="mx-2 text-slate-500" aria-hidden="true">·</span>
-            <span>Abastecimiento Multidisciplinario</span>
+            <h1 className="text-[clamp(2.2rem,3.9vw,3.5rem)] font-bold tracking-[-0.03em] text-[#0E3B43] leading-[1.08] [text-wrap:balance]">
+              Abastecimiento directo en{" "}
+              <span className="text-[#237F73]">insumos industriales</span> y
+              líneas especializadas.
+            </h1>
+
+            <p className="text-base sm:text-[17px] text-[#5C6F73] leading-relaxed max-w-xl">
+              Abastecimiento directo, lotes flexibles y respaldo técnico para
+              empresas, instituciones y aliados en toda Colombia.
+            </p>
+
+            {/* Botones de acción */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                href={HERO_CATALOG_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#2E9E8F] hover:bg-[#237F73] rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B43]"
+                style={{ minHeight: "48px" }}
+                id="hero-cta-catalog"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>Solicitar catálogo y precios</span>
+              </a>
+
+              <a
+                href="#lineas"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0E3B43] bg-white hover:bg-[#0E3B43]/5 border border-[#0E3B43]/20 rounded-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B43]"
+                style={{ minHeight: "48px" }}
+                id="hero-cta-lines"
+              >
+                <span>Explorar líneas</span>
+                <ArrowDown className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+
+            {/* Eslogan corporativo discreto */}
+            <p className="pt-4 border-t border-[#0E3B43]/10 text-xs font-medium text-[#5C6F73] tracking-wide">
+              “Conectamos industria, rendimiento y abastecimiento directo.”
+            </p>
           </div>
 
-          {/* Headline with text-wrap: balance */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] [text-wrap:balance]">
-            Distribución estratégica de insumos para la industria y el comercio.
-          </h1>
-
-          {/* Value proposition paragraph */}
-          <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
-            Suministramos materias primas de precisión para gastronomía (arroz para sushi y café de especialidad), soluciones certificadas de limpieza y desinfección, formulaciones cosméticas para pet grooming y suministros para la industria en general.
-          </p>
-
-          {/* Action Row */}
-          <div className="flex flex-col sm:flex-row gap-4 pt-2">
-            <button
-              onClick={onExploreProducts}
-              className="px-6 py-3.5 text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-              id="hero-explore-btn"
-              style={{ minHeight: "48px" }}
-            >
-              <span>Explorar Catálogo General</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              onClick={onExploreSectors}
-              className="px-6 py-3.5 text-sm font-semibold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
-              id="hero-sectors-btn"
-              style={{ minHeight: "48px" }}
-            >
-              <span>Ver Líneas de Negocio</span>
-            </button>
-          </div>
-
-          {/* 4 Pillars Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-slate-800 text-left">
-            <div>
-              <span className="text-xs font-semibold text-white block">Gastronomía & Grano</span>
-              <p className="text-xs text-slate-400 mt-1">Sushi Koshihikari & Café SCA +86</p>
-            </div>
-            <div>
-              <span className="text-xs font-semibold text-white block">Limpieza & Desinfección</span>
-              <p className="text-xs text-slate-400 mt-1">Grado hospitalario y alimentario</p>
-            </div>
-            <div>
-              <span className="text-xs font-semibold text-white block">Cosmética Grooming</span>
-              <p className="text-xs text-slate-400 mt-1">Dermocosmética profesional pet</p>
-            </div>
-            <div>
-              <span className="text-xs font-semibold text-white block">Industria General</span>
-              <p className="text-xs text-slate-400 mt-1">Empaques, resinas & alcoholes</p>
+          {/* Columna derecha: Fotografía arquitectónica de operación */}
+          <div className="lg:col-span-6">
+            <div className="relative w-full h-full min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] rounded-xl overflow-hidden border border-[#0E3B43]/10 bg-gradient-to-br from-[#0E3B43] to-[#16515B]">
+              <img
+                src={HERO_IMAGE.src}
+                alt={HERO_IMAGE.alt}
+                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                referrerPolicy="no-referrer"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#0E3B43]/35 via-transparent to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
             </div>
           </div>
-
         </div>
-      </div>
 
-      {/* Verified Logistics Trust Strip */}
-      <div className="relative z-10 border-t border-slate-800 bg-slate-900/90 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-y-4 gap-x-8 text-xs text-slate-400">
-            <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-amber-400 shrink-0" />
-              <span>Sede Central: <strong className="text-slate-200 font-medium">Calle 100 # 11 - 41</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0" />
-              <span>Atención Comercial: <strong className="text-slate-200 font-medium">+57 311 5246939</strong></span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Box className="h-4 w-4 text-amber-400 shrink-0" />
-              <span>Ventas B2B: <strong className="text-slate-200 font-medium">interaconexion@gmail.com</strong></span>
-            </div>
-          </div>
+        {/* Franja horizontal de sectores atendidos (metadata limpia sin píldoras) */}
+        <div className="mt-10 pt-6 border-t border-[#0E3B43]/10 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+          <span className="text-xs font-semibold text-[#0E3B43] whitespace-nowrap shrink-0">
+            Sectores que abastecemos
+          </span>
+          <p className="text-xs sm:text-[13px] text-[#5C6F73] leading-relaxed">
+            {TARGET_SECTORS.map((sector, idx) => (
+              <span key={sector}>
+                {sector}
+                {idx < TARGET_SECTORS.length - 1 && (
+                  <span className="mx-2 text-[#2E9E8F]" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

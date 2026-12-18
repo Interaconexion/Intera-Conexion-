@@ -1,6 +1,6 @@
 {
   "name": "INTERA Conexión Gastronómica",
-  "description": "Distribución comercial de insumos para la industria en general, materias primas gastronómicas (sushi y café), limpieza y desinfección, y cosméticos para pet grooming.",
+  "description": "Distribución comercial de insumos industriales y fórmulas especializadas en Colombia. Abastecimiento directo, lotes flexibles y respaldo técnico para empresas e instituciones.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

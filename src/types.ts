@@ -1,36 +1,29 @@
-export interface Product {
+export interface DistributionLine {
   id: string;
-  name: string;
-  category: "gastronomia" | "limpieza" | "grooming" | "industria";
-  sectorName: string;
+  index: string;
+  category: string;
+  title: string;
   description: string;
-  benefits: string[];
+  applications: string;
+  formats: string;
   image: string;
-  origin: string;
-  packaging: string;
-  minOrder: string;
-  technicalSpecs?: { label: string; value: string }[];
-  priceEstimate?: { pricePerUnit: number; unitName: string };
-  isAvailable: boolean;
+  imageAlt: string;
+  whatsappMessage: string;
 }
 
-export interface Category {
-  id: "gastronomia" | "limpieza" | "grooming" | "industria";
-  name: string;
-  shortName: string;
+export interface SupplyModel {
+  id: string;
+  index: string;
+  title: string;
   description: string;
-  tagline: string;
-  icon: string;
+  detailLabel: string;
+  detailValue: string;
+  whatsappMessage: string;
 }
 
-export interface QuoteRequest {
-  companyName: string;
-  contactName: string;
-  sector: string;
-  phone: string;
-  email: string;
-  product: string;
-  quantity: number;
-  unit: string;
-  notes?: string;
+export interface ValuePillar {
+  id: string;
+  title: string;
+  description: string;
+  icon: "FileText" | "TrendingDown" | "MessageCircle";
 }
