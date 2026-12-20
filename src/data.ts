@@ -1,6 +1,5 @@
 import { DistributionLine, SupplyModel, ValuePillar } from "./types";
 import heroB2bImg from "./assets/images/intera_hero_b2b_1797632137874.jpg";
-import solarAutoImg from "./assets/images/intera_linea_solar_auto_1797632140236.jpg";
 import ateliaImg from "./assets/images/intera_linea_atelia_1797632140363.jpg";
 import vetWhiteLabelImg from "./assets/images/intera_linea_vet_whitelabel_1797632140540.jpg";
 
@@ -795,52 +794,201 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
     id: "solar-automotriz",
     index: "02",
     category: "Mantenimiento Técnico",
-    title: "Línea Especializada (Solar & Automotriz)",
+    title: "Línea Automotriz",
     description:
-      "Limpiador de bajo residuo para paneles solares, vidrios y línea profesional automotriz.",
-    applications: "Parques y cubiertas solares · Vidrios · Detailing",
-    formats: "1 L · 3.8 L · 20 L",
-    image: solarAutoImg,
+      "Shampoo de espuma activa, desengrasante multiuso, APC para interiores y abrillantador de llantas para lavaderos, talleres, flotas y detailing profesional.",
+    applications: "Lavaderos · Talleres · Motores · Interiores · Detailing",
+    formats: "500 mL · 1 L · 3.8 L · 20 L",
+    image: "/assets/aistudio/image_bfa3f9a0.png",
     imageAlt:
-      "Superficie limpia de panel solar junto a atomizadores de limpieza técnica de bajo residuo y microfibra",
+      "Portafolio completo de la Línea Automotriz en envases HDPE negros: Shampoo para Carros, Desengrasante Automotriz, Limpiador Multiusos (APC) y Abrillantador de Llantas",
     whatsappMessage:
-      "Hola, quiero consultar la Línea Especializada (Solar & Automotriz) de INTERA (rendimiento y tarifas por volumen).",
+      "Hola, quiero consultar la Línea Automotriz de INTERA (rendimiento y tarifas por volumen).",
     references: [
       {
-        id: "solar-bajo-residuo",
-        name: "Limpiador de Bajo Residuo para Paneles Solares",
+        id: "shampoo-para-carros",
+        name: "Shampoo para Carros (Espuma Activa)",
         description:
-          "Fórmula sin película mineral para conservar la eficiencia fotovoltaica.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Shampoo automotriz concentrado de espuma activa para remover suciedad vial, polvo y grasa ligera sin agredir la pintura ni acabados exteriores. Disponible desde 500 mL hasta 20 L.",
+        formats: "500 mL · 1.000 mL · 3.800 mL (Galón) · 20 L",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Limpiador de Bajo Residuo para Paneles Solares (Línea Especializada).",
+          "Hola, quiero cotizar Shampoo para Carros (Espuma Activa) de INTERA (presentaciones: 500 mL, 1.000 mL, 3.800 mL y 20 L).",
+        image: "/assets/aistudio/image_f71b2e40.png",
+        imageAlt:
+          "Presentaciones de Shampoo para Carros en envase HDPE negro: 500 mL, 1.000 mL, 3.800 mL galón y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: envases HDPE negro opaco de 500 mL, 1.000 mL, 3.800 mL (galón) y 20 L (pimpina institucional).",
+        tagline: "Espuma activa y limpieza segura para carrocería",
+        fullDescription:
+          "Shampoo automotriz concentrado de espuma activa diseñado para remover suciedad vial, polvo y grasa ligera sin agredir la pintura, el barniz ni los acabados exteriores. Apto para carrocería pintada, motos, vidrios, plásticos exteriores, cromados y rines en lavado manual o centros de detailing.",
+        usageMode:
+          "Trabajar siempre a la sombra y con la superficie fría. Pre-enjuagar para retirar tierra gruesa, diluir según indicación del fabricante en balde o cañón de espuma, lavar de arriba hacia abajo con esponja o guante de microfibra, enjuagar con abundante agua limpia antes de que seque y secar con paño limpio.",
+        storage:
+          "Mantener bien cerrado en lugar fresco (10 °C – 30 °C), protegido del calor.",
+        precautions:
+          "Mantener fuera del alcance de niños. Evitar contacto con ojos y no ingerir. Confirmar compatibilidad en acabados mate con prueba previa.",
+        presentations: [
+          {
+            label: "500 mL",
+            container: "Cilíndrica HDPE negro",
+            closure: "Tapa rosca blanca",
+            segment: "Entusiasta y kit detailing",
+          },
+          {
+            label: "1.000 mL",
+            container: "Cilíndrica HDPE negro",
+            closure: "Tapa rosca blanca",
+            segment: "Hogar, moto y carro",
+          },
+          {
+            label: "3.800 mL (Galón)",
+            container: "Garrafa HDPE negro con asa",
+            closure: "Tapa rosca",
+            segment: "Flotas pequeñas y ahorro",
+          },
+          {
+            label: "20 L",
+            container: "Pimpina HDPE negro",
+            closure: "Tapa negra + precinto",
+            segment: "Lavaderos B2B y detailing",
+          },
+        ],
       },
       {
-        id: "solar-limpia-vidrios",
-        name: "Limpiador de Vidrios & Superficies Antiestático",
+        id: "desengrasante-automotriz-multiuso",
+        name: "Desengrasante Automotriz Multiuso",
         description:
-          "Secado rápido sin vetas para fachadas acristaladas y panorámicos.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Rápida acción sobre grasa pesada, aceite quemado y barro adherido en motores fríos, chasis, rines pintados o de acero y maquinaria. Disponible desde 500 mL hasta 20 L.",
+        formats: "500 mL (atomizador) · 1.000 mL · 3.800 mL (Galón) · 20 L",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Limpiador de Vidrios & Superficies Antiestático (Línea Especializada).",
+          "Hola, quiero cotizar Desengrasante Automotriz Multiuso de INTERA (presentaciones: 500 mL, 1.000 mL, 3.800 mL y 20 L).",
+        image: "/assets/aistudio/image_c3e49ed1.png",
+        imageAlt:
+          "Presentaciones de Desengrasante Automotriz Multiuso en envase HDPE negro: 500 mL con atomizador, 1.000 mL, 3.800 mL galón y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: envases HDPE negro opaco de 500 mL, 1.000 mL, 3.800 mL (galón) y 20 L (pimpina institucional).",
+        tagline: "Alto poder para motores, chasis, rines y maquinaria",
+        fullDescription:
+          "Desengrasante alcalino concentrado diseñado para remover grasa pesada, aceite quemado, barro y suciedad adherida en motores, chasis, rines y maquinaria. Ideal para talleres mecánicos, lavaderos profesionales, flotas y mantenimiento automotriz exigente.",
+        usageMode:
+          "Aplicar siempre con la superficie fría y a la sombra, protegiendo alternador, caja de fusibles y conexiones eléctricas. Dejar actuar de 2 a 5 minutos sin dejar secar, agitar con brocha si hay grasa incrustada y enjuagar con abundante agua.",
+        storage:
+          "Mantener el envase original hermético en lugar fresco y ventilado, lejos de alimentos, ácidos y oxidantes.",
+        precautions:
+          "Usar guantes de nitrilo y gafas de seguridad. Evitar niebla fina al aplicar. No aplicar ni dejar secar sobre aluminio crudo, superficies calientes ni pintura delicada. No mezclar con ácidos ni cloro/blanqueador. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (atomizador)",
+            container: "Cilíndrica HDPE negro",
+            closure: "Atomizador (recomendado espumador)",
+            segment: "Retail y uso puntual",
+          },
+          {
+            label: "1.000 mL",
+            container: "Cilíndrica HDPE negro",
+            closure: "Tapa rosca blanca",
+            segment: "Taller pequeño y moto",
+          },
+          {
+            label: "3.800 mL (Galón)",
+            container: "Garrafa HDPE negro con asa",
+            closure: "Tapa rosca",
+            segment: "Lubricentro y ahorro",
+          },
+          {
+            label: "20 L",
+            container: "Pimpina HDPE negro",
+            closure: "Tapa negra + precinto",
+            segment: "Lavaderos y maquinaria B2B",
+          },
+        ],
       },
       {
-        id: "auto-shampoo-neutro",
-        name: "Shampoo Automotriz pH Neutro de Alta Espuma",
+        id: "apc-interiores",
+        name: "Limpiador Multiusos para Interiores (APC)",
         description:
-          "Lavado seguro para pinturas con recubrimientos cerámicos o selladores.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Limpia plásticos, tableros, vinilos, puertas y textiles ajustando la dilución, reemplazando tres productos en uno. Disponible en 500 mL, 1.000 mL y 3.800 mL.",
+        formats: "500 mL (con gatillo) · 1.000 mL · 3.800 mL (Galón)",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Shampoo Automotriz pH Neutro de Alta Espuma (Línea Especializada).",
+          "Hola, quiero cotizar Limpiador Multiusos para Interiores (APC) de INTERA (presentaciones: 500 mL, 1.000 mL y 3.800 mL).",
+        image: "/assets/aistudio/image_584b58b5.png",
+        imageAlt:
+          "Presentaciones de Limpiador Multiusos para Interiores (APC) en envase HDPE negro: 500 mL con gatillo negro, 1.000 mL y 3.800 mL galón",
+        imageCaption:
+          "Referencia visual: envases HDPE negro opaco de 500 mL (gatillo negro), 1.000 mL y 3.800 mL (galón).",
+        tagline:
+          "All Purpose Cleaner 3 en 1 · Plásticos, tableros, vinilos y tapicería",
+        fullDescription:
+          "Limpiador multipropósito de fórmula balanceada que reemplaza hasta tres productos en uno: limpia plásticos, tableros, vinilos, paneles de puerta y textiles ajustando la dilución. Ideal para mantener el interior del vehículo limpio, fresco y con acabado natural sin sensación grasosa.",
+        usageMode:
+          "Aspirar primero el polvo suelto. Aplicar la dilución adecuada sobre una microfibra o brocha suave (evitar rociar directo sobre pantallas o botones). Limpiar suavemente, retirar el exceso con microfibra húmeda limpia y secar con paño seco.",
+        storage:
+          "Mantener el envase bien cerrado en lugar fresco y ventilado, fuera del alcance de niños.",
+        precautions:
+          "No aplicar puro sobre cuero natural, alcántara ni superficies delicadas. No rociar directamente en pantallas táctiles, tableros de instrumentos o botones eléctricos. Trabajar a la sombra y con el interior frío; probar siempre en un área oculta. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (con gatillo)",
+            container: "Cilíndrica HDPE negro",
+            closure: "Pistola gatillo negro",
+            segment: "Usuario final y retail",
+          },
+          {
+            label: "1.000 mL",
+            container: "Cilíndrica HDPE negro",
+            closure: "Tapa rosca blanca",
+            segment: "Entusiasta y autolavado",
+          },
+          {
+            label: "3.800 mL (Galón)",
+            container: "Garrafa HDPE negro con asa",
+            closure: "Tapa rosca blanca",
+            segment: "Centros detailing y flotas",
+          },
+        ],
       },
       {
-        id: "auto-desengrasante-rines",
-        name: "Desengrasante para Rines, Motores & Carrocería",
+        id: "abrillantador-de-llantas",
+        name: "Abrillantador de Llantas (Base Agua)",
         description:
-          "Acción rápida sobre polvo de freno y grasa vial cuidando gomas y plásticos.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Emulsión base agua con polímero de silicona para restaurar el color negro intenso y dar brillo húmedo uniforme a llantas de carro y camioneta. Disponible en 500 mL, 1.000 mL y 3.800 mL.",
+        formats: "500 mL (con gatillo) · 1.000 mL · 3.800 mL (Galón)",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Desengrasante para Rines, Motores & Carrocería (Línea Especializada).",
+          "Hola, quiero cotizar Abrillantador de Llantas (Base Agua) de INTERA (presentaciones: 500 mL, 1.000 mL y 3.800 mL).",
+        image: "/assets/aistudio/image_1d104344.png",
+        imageAlt:
+          "Presentaciones de Abrillantador de Llantas en envase HDPE negro: 500 mL con gatillo negro, 1.000 mL y 3.800 mL galón (con pimpina de 20 L solo referencial)",
+        imageCaption:
+          "Referencia visual: 500 mL (gatillo negro), 1.000 mL y 3.800 mL (galón). La pimpina de 20 L mostrada es solo referencial.",
+        tagline: "Acabado brillante efecto húmedo para flancos y molduras",
+        fullDescription:
+          "Emulsión base agua diseñada para restaurar el color negro intenso, proteger contra el resecamiento y brindar brillo húmedo duradero en flancos (costados) exteriores de llantas de carro y camioneta y molduras plásticas negras. Ideal para acabado final en lavaderos profesionales y cuidado automotriz en casa.",
+        usageMode:
+          "Lavar y secar bien la llanta antes de aplicar. Agitar suavemente el envase, aplicar sobre una esponja aplicadora o paño y distribuir una capa fina y uniforme solo en el costado externo de la llanta. Retirar excesos y dejar secar antes de conducir.",
+        storage:
+          "Mantener hermético entre 10 °C y 30 °C, protegido de heladas y luz solar directa.",
+        precautions:
+          "NUNCA aplicar en la banda de rodadura (piso de la llanta), discos/pastillas de freno ni en llantas de moto o bicicleta (riesgo de deslizamiento). Limpiar de inmediato cualquier derrame en pisos. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (con gatillo)",
+            container: "Cilíndrica HDPE negro",
+            closure: "Pistola gatillo negro",
+            segment: "Usuario final y kit",
+          },
+          {
+            label: "1.000 mL",
+            container: "Cilíndrica HDPE negro",
+            closure: "Tapa rosca blanca",
+            segment: "Entusiasta y detallado",
+          },
+          {
+            label: "3.800 mL (Galón)",
+            container: "Garrafa HDPE negro con asa",
+            closure: "Tapa rosca blanca",
+            segment: "Lavaderos y flotas",
+          },
+        ],
       },
     ],
   },
@@ -905,7 +1053,7 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
     description:
       "Suministro especializado y desarrollo de líneas propias en lotes pequeños para terceros.",
     applications: "Clínicas veterinarias · Pet shops · Marcas propias",
-    formats: "Lotes piloto y maquila flexible",
+    formats: "500 mL · 3,8 L · 20 L · Lotes piloto",
     image: vetWhiteLabelImg,
     imageAlt:
       "Línea de envases profesionales para veterinaria y desarrollo de marca blanca en lotes flexibles",
@@ -913,40 +1061,265 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
       "Hola, quiero consultar la línea de Veterinaria & Marca Blanca Express de INTERA (lotes mínimos y desarrollo).",
     references: [
       {
-        id: "vet-shampoo-dermatologico",
-        name: "Shampoo Dermatológico Hipoalergénico Mascotas",
+        id: "muffy-pet-shampoo-prima",
+        name: "MuFFY · Pet Shampoo PRIMA",
         description:
-          "Base pH balanceado para clínicas veterinarias y grooming profesional.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Shampoo profesional concentrado formulado como primer paso del protocolo de grooming. Remueve impurezas, exceso de grasa y residuos acumulados para preparar el manto. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Shampoo Dermatológico Hipoalergénico Mascotas (Veterinaria & Marca Blanca).",
+          "Hola, quiero cotizar MuFFY · Pet Shampoo PRIMA de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_c25667ec.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Shampoo PRIMA en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Shampoo preparatorio / primer paso.",
+        tagline:
+          "Limpieza preparatoria / Primer paso · Uso profesional grooming",
+        fullDescription:
+          "Shampoo profesional concentrado formulado como primer paso del protocolo de grooming. Remueve eficazmente impurezas, exceso de grasa y residuos acumulados, preparando el manto para aprovechar mejor los pasos siguientes de la rutina MuFFY (LUVIA o VELVETA).",
+        usageMode:
+          "Diluir según el nivel de suciedad (dilución oficial por confirmar). Aplicar sobre el pelaje mojado, masajear hasta formar abundante espuma y enjuagar bien. Repetir si es necesario en mantos con exceso de grasa y continuar con la rutina MuFFY (LUVIA o VELVETA).",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto con ojos y oídos. Enjuagar completamente. Preparar únicamente la mezcla diluida que se usará en el día. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y prueba salón",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Peluquería canina y SPA",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena y distribuidor B2B",
+          },
+        ],
       },
       {
-        id: "vet-desinfectante-areas",
-        name: "Desinfectante & Control de Olores Área Veterinaria",
+        id: "muffy-pet-shampoo-luvia",
+        name: "MuFFY · Pet Shampoo LUVIA",
         description:
-          "Higienización segura de consultorios, guacales y zonas de espera.",
-        formats: "1 L · 3.8 L · 20 L",
+          "Shampoo profesional concentrado (dilución 1:10) con aceite de avellana y amodimeticona antiestática para un manto suave, brillante y fácil de manejar. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (rinde 5,5 L) · 3,8 L (rinde 41,8 L) · 20 L (rinde 220 L)",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Desinfectante & Control de Olores Área Veterinaria.",
+          "Hola, quiero cotizar MuFFY · Pet Shampoo LUVIA de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_54801b5b.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Shampoo LUVIA en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Dilución concentrada 1:10.",
+        tagline:
+          "Shampoo hidratante concentrado (dilución 1:10) · Brillo y secado ágil",
+        fullDescription:
+          "Shampoo profesional concentrado (dilución 1:10) con aceite de avellana y sistema de siliconas antiestáticas que ayudan a dejar el manto suave, brillante y fácil de manejar, favoreciendo un secado más ágil en el salón o en casa. Rendimiento: 500 mL → 5,5 L, 3,8 L → 41,8 L y 20 L → 220 L de mezcla lista.",
+        usageMode:
+          "Diluir 1 parte de shampoo en 10 partes de agua mezclando circularmente. Aplicar con frasco diluidor, masajear hasta formar rica espuma y enjuagar totalmente con abundante agua. Preparar únicamente la mezcla diluida que se usará en el día.",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto con ojos y oídos. Enjuagar completamente con abundante agua. Preparar únicamente la mezcla diluida que se usará en el día. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y reventa (rinde 5,5 L)",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Peluquería canina y SPA (rinde 41,8 L)",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena y distribuidor B2B (rinde 220 L)",
+          },
+        ],
       },
       {
-        id: "vet-acondicionador-grooming",
-        name: "Acondicionador Desenredante Profesional Grooming",
+        id: "muffy-pet-shampoo-onix",
+        name: "MuFFY · Pet Shampoo ÓNIX",
         description:
-          "Facilita el cepillado y protege el manto durante secado frecuente.",
-        formats: "1 L · 3.8 L",
+          "Shampoo concentrado diseñado para intensificar el color negro y oscuro del pelaje, realzar su brillo natural y nutrir de raíz a punta. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
         whatsappMessage:
-          "Hola, quiero cotizar la referencia: Acondicionador Desenredante Profesional Grooming.",
+          "Hola, quiero cotizar MuFFY · Pet Shampoo ÓNIX de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_ff0713d6.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Shampoo ÓNIX en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Intensificador para mantos negros y oscuros.",
+        tagline: "Intensificador y nutrición para mantos negros y oscuros",
+        fullDescription:
+          "Shampoo concentrado diseñado para intensificar el color negro y oscuro del pelaje, realzar su brillo natural y nutrir de raíz a punta. Incorpora pigmentos que, con el uso continuo, se adhieren gradualmente a la hebra capilar para lograr un tono negro más vibrante y uniforme, reduciendo reflejos opacos o cobrizos.",
+        usageMode:
+          "Usar guantes protectores. Aplicar sobre el pelaje oscuro húmedo (diluido según indicación), masajear uniformemente, dejar actuar de 3 a 5 minutos para favorecer la fijación progresiva del pigmento y enjuagar completamente hasta que el agua salga clara.",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa. Agitar suavemente antes de usar.",
+        precautions:
+          "Uso externo veterinario. Usar guantes protectores. Evitar contacto con ojos, oídos y zonas blancas de mantos bicolores. Puede manchar toallas o superficies porosas; limpiar salpicaduras de inmediato. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y reventa pet shop",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Peluquería canina y SPA",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena y distribuidor B2B",
+          },
+        ],
       },
       {
-        id: "mb-desarrollo-propio",
-        name: "Desarrollo de Fórmula & Envasado Marca Blanca",
+        id: "muffy-pet-shampoo-aira",
+        name: "MuFFY · Pet Shampoo AIRA",
         description:
-          "Producción en lotes pequeños listos para salir con su etiqueta propia.",
-        formats: "Lote piloto · Serie corta",
+          "Shampoo profesional concentrado formulado con polímeros de volumen que añaden cuerpo, estructura y plenitud sin apelmazar. Transforma el pelaje plano en un manto suave y lleno de vida. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
         whatsappMessage:
-          "Hola, quiero información sobre Desarrollo de Fórmula & Envasado Marca Blanca en lotes pequeños con INTERA.",
+          "Hola, quiero cotizar MuFFY · Pet Shampoo AIRA de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_eedd7804.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Shampoo AIRA en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Shampoo voluminizador con polímeros.",
+        tagline: "Volumen, cuerpo y densidad · Con polímeros sin apelmazar",
+        fullDescription:
+          "Shampoo profesional concentrado formulado con polímeros de volumen que añaden cuerpo, estructura y plenitud sin apelmazar. Transforma el pelaje plano en un manto suave como algodón, lleno de vida e ideal para cortes a tijera.",
+        usageMode:
+          "Diluir 1:4 para máximo volumen o 1:10 para mantenimiento (guía orientativa). Aplicar sobre el pelaje limpio y húmedo (ideal tras MuFFY PRIMA), masajear suavemente y enjuagar completamente. Secar con soplador o secador cepillando para potenciar el volumen.",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto con ojos y oídos. Preparar únicamente la mezcla diluida que se usará en el día. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y reventa pet shop",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Peluquería canina y SPA",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena y distribuidor B2B",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-shampoo-alba",
+        name: "MuFFY · Pet Shampoo ALBA",
+        description:
+          "Shampoo profesional concentrado con pigmento matizador violeta (Acid Violet 43) para neutralizar tonos amarillentos, revivir el blanco y homogeneizar el gris. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Pet Shampoo ALBA de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_6b7295ae.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Shampoo ALBA en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Shampoo aclarante y neutralizador de tonos.",
+        tagline:
+          "Aclarante y neutralizador de tonos amarillentos (matizador violeta)",
+        fullDescription:
+          "Shampoo profesional concentrado formulado con pigmento matizador violeta (Acid Violet 43) para neutralizar tonos amarillentos, revivir el blanco y homogeneizar el gris. Enriquecido con extracto de regaliz y proteínas hidrolizadas de arroz y soya para aportar brillo, hidratación suave y control del frizz.",
+        usageMode:
+          "Diluir según la proporción oficial validada (por confirmar: 1:5 o 1:20) en agua limpia con movimientos circulares. Aplicar sobre el pelaje húmedo con frasco diluidor, masajear hasta generar espuma uniforme y enjuagar por completo. Preparar únicamente la mezcla diluida que se usará en el día.",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto con ojos y oídos. Realizar prueba en mechón antes de usar en pelajes blancos muy porosos o recién desrizados. Se recomienda usar guantes en jornadas largas. Preparar solo la mezcla a usar en el día y mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y reventa pet shop",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Salón boutique y grooming",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Grooming alto flujo y B2B",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-acondicionador-velveta",
+        name: "MuFFY · Pet Acondicionador VELVETA",
+        description:
+          "Acondicionador profesional concentrado (dilución 1:5) para perros y gatos. Brinda hidratación ligera, suavidad inmediata, control de frizz y fácil desenredo sin apelmazar. Disponible en 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Pet Acondicionador VELVETA de INTERA (presentaciones: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_f5c36a89.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Acondicionador VELVETA en envase HDPE blanco perla con tapas doradas: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual: 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Dilución concentrada 1:5.",
+        tagline: "Hidratación ligera y desenredo · Concentrado (dilución 1:5)",
+        fullDescription:
+          "Acondicionador profesional concentrado (dilución 1:5) formulado para brindar hidratación ligera, suavidad inmediata y fácil desenredo sin apelmazar el manto. Ayuda a reducir el frizz, devolver el tacto sedoso y facilitar el cepillado en perros y gatos (uso externo veterinario).",
+        usageMode:
+          "Después del shampoo o mascarilla, aplicar la dilución 1:5 (1 parte de producto + 5 partes de agua) sobre el pelo húmedo de manera uniforme. Masajear suavemente, dejar actuar unos minutos y enjuagar por completo con abundante agua. Preparar únicamente la mezcla a usar en el día y desechar sobrantes.",
+        storage:
+          "Mantener el envase cerrado en lugar fresco y seco, protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario en perros y gatos. Evitar contacto con ojos y oídos. Enjuagar completamente (especial cuidado en gatos). Preparar solo la mezcla a usar en el día. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Hogar y reventa pet shop",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Peluquería canina y SPA",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena y distribuidor B2B",
+          },
+        ],
       },
     ],
   },

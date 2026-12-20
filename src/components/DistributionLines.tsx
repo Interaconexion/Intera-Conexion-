@@ -6,9 +6,7 @@ import { WhatsAppIcon } from "./SocialIcons";
 import ReferenceModal from "./ReferenceModal";
 
 export default function DistributionLines() {
-  const [openLineId, setOpenLineId] = useState<string | null>(
-    "higiene-institucional"
-  );
+  const [openLineId, setOpenLineId] = useState<string | null>(null);
   const [activeRef, setActiveRef] = useState<{
     reference: LineReference;
     lineTitle: string;
