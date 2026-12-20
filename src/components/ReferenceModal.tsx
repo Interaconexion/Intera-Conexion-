@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight, ZoomIn } from "lucide-react";
 import { LineReference } from "../types";
 import { buildWhatsAppUrl } from "../data";
 import { WhatsAppIcon } from "./SocialIcons";
@@ -17,24 +17,38 @@ export default function ReferenceModal({
 }: ReferenceModalProps) {
   const [selectedPresentation, setSelectedPresentation] = useState<string>("");
   const [selectedAroma, setSelectedAroma] = useState<string>("");
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
 
   useEffect(() => {
-    if (!reference) return;
+    if (!reference) {
+      setIsImageExpanded(false);
+      return;
+    }
     setSelectedPresentation(reference.presentations?.[1]?.label ?? reference.presentations?.[0]?.label ?? "");
     setSelectedAroma(reference.aromas?.[0] ?? "");
+    setIsImageExpanded(false);
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKey);
     };
-  }, [reference, onClose]);
+  }, [reference]);
+
+  useEffect(() => {
+    if (!reference) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (isImageExpanded) {
+        setIsImageExpanded(false);
+      } else {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [reference, isImageExpanded, onClose]);
 
   if (!reference) return null;
 
@@ -97,14 +111,26 @@ export default function ReferenceModal({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             {reference.image && (
               <div className="md:col-span-5 space-y-2">
-                <div className="rounded-xl overflow-hidden border border-[#0E3B43]/10 bg-[#F7F9FA] aspect-[4/3]">
+                <button
+                  type="button"
+                  onClick={() => setIsImageExpanded(true)}
+                  aria-label={`Ampliar foto de ${reference.name}`}
+                  className="group relative block w-full rounded-xl overflow-hidden border border-[#0E3B43]/10 bg-[#F7F9FA] aspect-[4/3] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E9E8F]"
+                >
                   <img
                     src={reference.image}
                     alt={reference.imageAlt ?? reference.name}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                     referrerPolicy="no-referrer"
                   />
-                </div>
+                  <span
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E3B43]/80 text-white text-[11px] font-medium backdrop-blur-xs opacity-90 group-hover:opacity-100 transition-opacity"
+                    aria-hidden="true"
+                  >
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    <span>Ampliar</span>
+                  </span>
+                </button>
                 {reference.imageCaption && (
                   <p className="text-[11px] text-[#5C6F73] leading-relaxed">
                     {reference.imageCaption}
@@ -270,6 +296,44 @@ export default function ReferenceModal({
           </a>
         </div>
       </div>
+
+      {/* Visor ampliado de fotografía */}
+      {isImageExpanded && reference.image && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-[#0A2B31]/90 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Vista ampliada de ${reference.name}`}
+          onClick={() => setIsImageExpanded(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setIsImageExpanded(false)}
+            aria-label="Cerrar imagen ampliada"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex items-center justify-center h-11 w-11 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <figure
+            className="relative max-w-5xl w-full flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={reference.image}
+              alt={reference.imageAlt ?? reference.name}
+              className="max-h-[80vh] w-auto max-w-full rounded-xl bg-white object-contain shadow-2xl border border-white/15"
+              referrerPolicy="no-referrer"
+            />
+            <figcaption className="text-center text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+              <strong className="font-semibold text-white">
+                {reference.name}
+              </strong>
+              {reference.imageCaption ? ` — ${reference.imageCaption}` : ""}
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </div>
   );
 }

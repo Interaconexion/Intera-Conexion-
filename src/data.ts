@@ -1053,7 +1053,7 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
     description:
       "Suministro especializado y desarrollo de líneas propias en lotes pequeños para terceros.",
     applications: "Clínicas veterinarias · Pet shops · Marcas propias",
-    formats: "500 mL · 3,8 L · 20 L · Lotes piloto",
+    formats: "100 mL · 500 mL · 3,8 L · 20 L · Lotes piloto",
     image: vetWhiteLabelImg,
     imageAlt:
       "Línea de envases profesionales para veterinaria y desarrollo de marca blanca en lotes flexibles",
@@ -1318,6 +1318,81 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
             container: "Pimpina HDPE blanco perla",
             closure: "Tapa rosca dorada + sello",
             segment: "Cadena y distribuidor B2B",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-shampoo-clore",
+        name: "MuFFY · Pet Shampoo CLORÉ (Próximamente)",
+        description:
+          "Próximamente: shampoo dermatológico antiséptico con clorhexidina y agentes hidratantes suaves para la higiene profunda de perros y gatos. Presentaciones proyectadas: 500 mL, 3,8 L y 20 L.",
+        formats: "500 mL (flip-top) · 3,8 L (Galón) · 20 L (Pimpina)",
+        whatsappMessage:
+          "Hola, quiero información sobre el próximo lanzamiento MuFFY · Pet Shampoo CLORÉ de INTERA (presentaciones proyectadas: 500 mL, 3,8 L y 20 L).",
+        image: "/assets/aistudio/image_b203bdb9.png",
+        imageAlt:
+          "Presentaciones proyectadas de MuFFY Pet Shampoo CLORÉ con sello Próximamente en envase HDPE blanco perla con tapas doradas y banda verde esmeralda: 500 mL flip-top, galón de 3,8 L y pimpina de 20 L",
+        imageCaption:
+          "Referencia visual (próximamente): 500 mL (flip-top dorado), 3,8 L (galón) y 20 L (pimpina B2B). Shampoo dermatológico antiséptico con clorhexidina.",
+        tagline: "Dermatológico antiséptico · Con clorhexidina (próximamente)",
+        fullDescription:
+          "Shampoo dermatológico antiséptico en etapa de prelanzamiento (próximamente) para perros y gatos, formulado con clorhexidina (concentración exacta por confirmar) y agentes hidratantes suaves para la higiene profunda y antisepsia de la piel y el pelaje. Proyectado como coadyuvante en el manejo tópico dermatológico (piodermas, dermatitis bacterianas, levaduras Malassezia y seborrea infecciosa), según criterio del médico veterinario.",
+        usageMode:
+          "Humedecer completamente el pelaje con agua tibia, aplicar y masajear hasta formar espuma en contacto directo con la piel. Dejar actuar entre 10 y 15 minutos y enjuagar con abundante agua limpia hasta retirar todo residuo. Secar con toalla o secador a temperatura media. Frecuencia orientativa según criterio veterinario: terapéutico 1 a 2 veces por semana durante 3 a 4 semanas; mantenimiento cada 15 a 30 días.",
+        storage:
+          "Conservar en su envase original bien cerrado, en lugar fresco, seco y protegido de la luz solar directa, a temperatura inferior a 30 °C.",
+        precautions:
+          "Uso externo veterinario exclusivamente. No usar en animales con hipersensibilidad conocida a la clorhexidina o a sus excipientes. Evitar el contacto directo con ojos, mucosas y conducto auditivo interno (la clorhexidina puede ser ototóxica si existe perforación timpánica). Supervisar al animal durante el tiempo de espera para evitar que lama la espuma. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 mL (flip-top)",
+            container: "Cilíndrica HDPE blanco perla",
+            closure: "Tapa flip-top dorada",
+            segment: "Clínica veterinaria y hogar",
+          },
+          {
+            label: "3,8 L (Galón)",
+            container: "Garrafa HDPE blanco perla",
+            closure: "Tapa rosca dorada",
+            segment: "Hospitales vet. y grooming",
+          },
+          {
+            label: "20 L (Pimpina)",
+            container: "Pimpina HDPE blanco perla",
+            closure: "Tapa rosca dorada + sello",
+            segment: "Cadena de clínicas y albergues",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-serum-aurea",
+        name: "MuFFY · Pet Sérum ÁUREA (Próximamente)",
+        description:
+          "Próximamente: aceite anhidro de acabado sin enjuague (leave-in) con aceite de argán y siliconas acondicionadoras livianas para sellar la fibra, controlar el frizz y aportar brillo sedoso. Presentación: 100 mL / 3.38 fl oz.",
+        formats: "100 mL / 3.38 fl oz (bomba dosificadora)",
+        whatsappMessage:
+          "Hola, quiero información sobre el próximo lanzamiento MuFFY · Pet Sérum ÁUREA de INTERA (presentación: 100 mL / 3.38 fl oz).",
+        image: "/assets/aistudio/image_bfe24b94.png",
+        imageAlt:
+          "MuFFY Pet Sérum ÁUREA con sello Próximamente en frasco blanco mate perlado de 100 mL / 3.38 oz con bomba dosificadora dorada y banda dorada",
+        imageCaption:
+          "Referencia visual (próximamente): 100 mL / 3.38 fl oz (bomba dosificadora dorada). Aceite de acabado sin enjuague (leave-in) con aceite de argán.",
+        tagline:
+          "Elixir de argán · Acabado y brillo sin enjuague (próximamente)",
+        fullDescription:
+          "Aceite de acabado sin enjuague (leave-in) en etapa de prelanzamiento (próximamente), formulado con aceite de semilla de argán y siliconas acondicionadoras livianas para sellar la fibra capilar, restaurar pelajes secos u opacos, reducir el encrespamiento y facilitar el cepillado aportando brillo sedoso inmediato sin apelmazar.",
+        usageMode:
+          "Aplicar una pequeña cantidad (1 a 2 pulsaciones según tamaño y largo del manto) en la palma de las manos, frotar para extender y distribuir suavemente sobre pelaje seco o ligeramente húmedo evitando el área de los ojos y mucosas. Cepillar para distribuir uniformemente. No requiere enjuague (leave-in).",
+        storage:
+          "Almacenar el envase bien cerrado en lugar fresco y seco, protegido de la luz solar directa, lejos de fuentes de calor intenso o llamas abiertas (< 30 °C).",
+        precautions:
+          "Uso externo veterinario exclusivamente. No ingerir. Evitar el contacto con ojos y mucosas. Al contener siliconas volátiles y aceite, mantener alejado de fuentes de calor intenso o llamas abiertas y fuera del alcance de los niños.",
+        presentations: [
+          {
+            label: "100 mL / 3.38 fl oz",
+            container: "Frasco blanco mate perlado",
+            closure: "Bomba dosificadora champán-dorado",
+            segment: "Reventa boutique y mesón de grooming",
           },
         ],
       },
