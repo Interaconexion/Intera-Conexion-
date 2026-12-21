@@ -35,6 +35,7 @@ export interface DistributionLine {
   formats: string;
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   whatsappMessage: string;
   references: LineReference[];
 }

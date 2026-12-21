@@ -63,11 +63,21 @@ export default function DistributionLines() {
                   className="group w-full text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#2E9E8F]"
                 >
                   {/* Fotografía 4:3 */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#0E3B43] to-[#16515B]">
+                  <div
+                    className={`relative aspect-[4/3] w-full overflow-hidden ${
+                      line.imageFit === "contain"
+                        ? "bg-[#EAE5DE]"
+                        : "bg-gradient-to-br from-[#0E3B43] to-[#16515B]"
+                    }`}
+                  >
                     <img
                       src={line.image}
                       alt={line.imageAlt}
-                      className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      className={`w-full h-full ${
+                        line.imageFit === "contain"
+                          ? "object-contain"
+                          : "object-cover"
+                      } object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />

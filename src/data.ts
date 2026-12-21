@@ -1,7 +1,6 @@
 import { DistributionLine, SupplyModel, ValuePillar } from "./types";
 import heroB2bImg from "./assets/images/intera_hero_b2b_1797632137874.jpg";
 import ateliaImg from "./assets/images/intera_linea_atelia_1797632140363.jpg";
-import vetWhiteLabelImg from "./assets/images/intera_linea_vet_whitelabel_1797632140540.jpg";
 
 export const WHATSAPP_NUMBER = "573125559990";
 
@@ -1053,10 +1052,11 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
     description:
       "Suministro especializado y desarrollo de líneas propias en lotes pequeños para terceros.",
     applications: "Clínicas veterinarias · Pet shops · Marcas propias",
-    formats: "100 mL · 500 mL · 3,8 L · 20 L · Lotes piloto",
-    image: vetWhiteLabelImg,
+    formats: "100 mL · 120 mL · 500 mL · 1 L · 3,8 L · 20 L · Lotes piloto",
+    image: "/assets/aistudio/image_c3707be5.png",
     imageAlt:
-      "Línea de envases profesionales para veterinaria y desarrollo de marca blanca en lotes flexibles",
+      "Portafolio completo de la línea veterinaria MuFFY sobre mesón de grooming: shampoos, acondicionador, sérum, máscara, polvos, perfumes y spray desenredante",
+    imageFit: "contain",
     whatsappMessage:
       "Hola, quiero consultar la línea de Veterinaria & Marca Blanca Express de INTERA (lotes mínimos y desarrollo).",
     references: [
@@ -1322,6 +1322,206 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
         ],
       },
       {
+        id: "muffy-care-hair-mask-repair",
+        name: "MuFFY · Care Hair Mask REPAIR (Maracuyá)",
+        description:
+          "Tratamiento capilar intensivo de enjuague rápido (90 s) con manteca de karité, pantenol y notas de maracuyá. Sustituye al acondicionador tradicional para sellar cutículas y reducir el frizz sin apelmazar.",
+        formats: "300 g (ref. catálogo) · 100 mL / 3.38 fl oz (ref. envase)",
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Care Hair Mask REPAIR (Maracuyá) de INTERA (presentación por confirmar: 300 g o 100 mL).",
+        image: "/assets/aistudio/image_4a7551a2.png",
+        imageAlt:
+          "MuFFY Care Hair Mask REPAIR en frasco blanco perla con bomba dosificadora dorada y banda rosa malva (100 ml / 3.38 oz)",
+        imageCaption:
+          "Referencia visual: 100 mL / 3.38 fl oz (bomba dosificadora dorada). Ficha de referencia contempla también presentación de 300 g (por confirmar).",
+        tagline: "Máscara rápida de 90 s · Hidratación, nutrición y brillo",
+        fullDescription:
+          "Tratamiento capilar intensivo de enjuague rápido (90 segundos) formulado con manteca de karité, pantenol y notas de maracuyá para reponer lípidos y nutrientes en pelajes resecos, opacos o dañados, sellar cutículas y devolver suavidad y brillo sin apelmazar. Sustituye al acondicionador tradicional y facilita el cepillado.",
+        usageMode:
+          "Tras enjuagar el shampoo, aplicar sobre el pelaje húmedo masajeando bien de raíz a puntas. Dejar actuar 90 segundos y enjuagar abundantemente con agua limpia.",
+        storage:
+          "Conservar el envase bien cerrado en lugar fresco y seco (< 30 °C), protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto directo con ojos y oídos. Enjuagar completamente hasta retirar residuos. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "300 g (por confirmar)",
+            container: "Pote boca ancha o botella",
+            closure: "Tapa rosca o bomba alto caudal",
+            segment: "Grooming y hogar (rutina completa)",
+          },
+          {
+            label: "100 mL / 3.38 fl oz (arte)",
+            container: "Frasco blanco mate perlado",
+            closure: "Bomba dosificadora dorada",
+            segment: "Reventa boutique y kit de viaje",
+          },
+        ],
+      },
+      {
+        id: "muffy-stripping-powder-grip",
+        name: "MuFFY · Stripping Powder GRIP",
+        description:
+          "Polvo mineral seco para técnicas de handstripping y trimming en perros de pelo duro. Absorbe grasa y humedad en la raíz mejorando el agarre sin partir la fibra, facilita el modelado y realza zonas claras. Pote de 500 g / 17.64 oz.",
+        formats: "500 g / 17.64 oz (pote boca ancha)",
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Stripping Powder GRIP de INTERA (presentación: 500 g / 17.64 oz).",
+        image: "/assets/aistudio/image_cc57a81c.png",
+        imageAlt:
+          "MuFFY Stripping Powder GRIP en pote boca ancha blanco mate de 500 g / 17.64 oz con tapa rosca dorada estriada y banda gris pizarra",
+        imageCaption:
+          "Referencia visual: 500 g / 17.64 oz (pote boca ancha con tapa rosca dorada). Polvos de trimming para perros de pelo duro.",
+        tagline: "Polvos de trimming y handstripping · Pelo duro (caninos)",
+        fullDescription:
+          "Polvo mineral seco diseñado especialmente para técnicas de handstripping y trimming en perros de pelo duro. Absorbe grasa y humedad en la raíz para mejorar el agarre sin partir la fibra, facilita el deslanado y modelado y ayuda a realzar zonas claras en exposición. Fórmula sin fragancia.",
+        usageMode:
+          "Aplicar una pequeña cantidad sobre el pelaje seco evitando la cara. Trabajar con dedos, piedra volcánica o stick de stripping hasta extraer el pelo muerto. Al finalizar, cepillar bien para retirar todo el exceso.",
+        storage:
+          "Conservar en su envase cerrado herméticamente, en lugar fresco y seco (< 30 °C), protegido de la humedad.",
+        precautions:
+          "Uso externo veterinario exclusivamente en caninos. Evitar el contacto con ojos, nariz, boca y mucosas, e impedir la inhalación directa de polvo. Aplicar en área ventilada. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "500 g / 17.64 oz",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada estriada",
+            segment: "Groomers de pelo duro, criaderos y show",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-perfume-amora",
+        name: "MuFFY · Pet Perfume AMORA",
+        description:
+          "Perfume para mascotas de pronto uso (sin enjuague) con aroma dulce, floral y envolvente (salida frutal dulce, corazón floral suave y fondo cremoso almizclado). Disponible en 120 mL, 500 mL y 1.000 mL.",
+        formats: "120 mL (atomizador) · 500 mL (gatillo) · 1.000 mL (gatillo)",
+        aromas: ["Floral Gourmand"],
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Pet Perfume AMORA de INTERA (presentaciones: 120 mL, 500 mL y 1.000 mL).",
+        image: "/assets/aistudio/image_f244474a.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Perfume AMORA en envases blanco mate con banda frambuesa-burdeos: 120 mL atomizador, 500 mL gatillo y 1.000 mL gatillo",
+        imageCaption:
+          "Referencia visual: 120 mL (atomizador spray), 500 mL (gatillo) y 1.000 mL (gatillo). Fragancia Floral Gourmand sin enjuague.",
+        tagline: "Fragancia Floral Gourmand · Pronto uso sin enjuague",
+        fullDescription:
+          "Perfume para mascotas de pronto uso (sin enjuague) con fragancia de familia Floral Gourmand: salida dulce y frutal, corazón de matices florales suaves y fondo cálido, cremoso y almizclado. El toque final ideal para prolongar la frescura y el bienestar aromático del pelaje después del baño o cepillado.",
+        usageMode:
+          "Agitar suavemente antes de usar. Con el pelaje limpio y seco, pulverizar uniformemente a una distancia aproximada de 15 cm evitando el contacto con ojos, hocico, oídos y mucosas. No enjuagar.",
+        storage:
+          "Mantener el envase bien cerrado en lugar fresco y seco (< 30 °C), protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar el contacto directo con ojos, hocico, oídos y mucosas. Mantener alejado de la luz solar directa y fuera del alcance de los niños.",
+        presentations: [
+          {
+            label: "120 mL (atomizador)",
+            container: "Botella blanco mate",
+            closure: "Válvula atomizadora spray fina",
+            segment: "Reventa hogar, bolso y kits",
+          },
+          {
+            label: "500 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Salones de grooming (mesón)",
+          },
+          {
+            label: "1.000 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Estéticas alto flujo y recarga",
+          },
+        ],
+      },
+      {
+        id: "muffy-pet-perfume-melon-love",
+        name: "MuFFY · Pet Perfume MELON LOVE",
+        description:
+          "Perfume de pronto uso (sin enjuague) con aroma fresco, jugoso y tropical inspirado en la dulzura natural del melón maduro (salida de melón, corazón acuático frutal y fondo dulce almizclado). Disponible en 120 mL, 500 mL y 1.000 mL.",
+        formats: "120 mL (atomizador) · 500 mL (gatillo) · 1.000 mL (gatillo)",
+        aromas: ["Frutal Acuática (Melón)"],
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Pet Perfume MELON LOVE de INTERA (presentaciones: 120 mL, 500 mL y 1.000 mL).",
+        image: "/assets/aistudio/image_ab4874a0.png",
+        imageAlt:
+          "Presentaciones de MuFFY Pet Perfume MELON LOVE en envases blanco mate con banda verde melón: 120 mL atomizador, 500 mL gatillo y 1.000 mL gatillo",
+        imageCaption:
+          "Referencia visual: 120 mL (atomizador spray), 500 mL (gatillo) y 1.000 mL (gatillo). Fragancia Frutal Acuática sin enjuague.",
+        tagline: "Fragancia Frutal Acuática · Pronto uso sin enjuague",
+        fullDescription:
+          "Perfume de pronto uso (sin enjuague) con fragancia de familia Frutal Acuática: acordes frescos y jugosos de melón en salida, matices acuáticos y frutales suaves en el corazón, y un fondo dulce, suave y ligeramente almizclado. Ligero, revitalizante y perfecto para prolongar la sensación de limpieza después del baño.",
+        usageMode:
+          "Agitar suavemente antes de usar. Con el pelaje limpio y seco, pulverizar uniformemente a una distancia aproximada de 15 cm evitando el contacto con ojos, hocico, oídos y mucosas. No enjuagar.",
+        storage:
+          "Mantener el envase bien cerrado en lugar fresco y seco (< 30 °C), protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario (recomendado exclusivamente para caninos hasta confirmar reformulación). Evitar el contacto directo con ojos, hocico, oídos y mucosas. Mantener protegido de la luz (< 30 °C) y fuera del alcance de los niños.",
+        presentations: [
+          {
+            label: "120 mL (atomizador)",
+            container: "Botella blanco mate",
+            closure: "Válvula atomizadora spray fina",
+            segment: "Reventa hogar, bolso y kits",
+          },
+          {
+            label: "500 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Salones de grooming (mesón)",
+          },
+          {
+            label: "1.000 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Estéticas alto flujo y recarga",
+          },
+        ],
+      },
+      {
+        id: "muffy-spray-desenredante-lise",
+        name: "MuFFY · Spray Desenredante LISÉ",
+        description:
+          "Spray desenredante sin enjuague que facilita el grooming al lubricar la hebra, neutralizar la estática y alisar progresivamente el pelaje. Deja el manto suave, brillante y libre de frizz en húmedo o seco. Disponible en 120 mL, 500 mL y 1.000 mL.",
+        formats: "120 mL (atomizador) · 500 mL (gatillo) · 1.000 mL (gatillo)",
+        whatsappMessage:
+          "Hola, quiero cotizar MuFFY · Spray Desenredante LISÉ de INTERA (presentaciones: 120 mL, 500 mL y 1.000 mL).",
+        image: "/assets/aistudio/image_dd890a00.png",
+        imageAlt:
+          "Presentaciones de MuFFY Spray Desenredante LISÉ en envases blanco mate con banda rojo carmín: 120 mL atomizador, 500 mL gatillo y 1.000 mL gatillo",
+        imageCaption:
+          "Referencia visual: 120 mL (atomizador spray), 500 mL (gatillo) y 1.000 mL (gatillo). Desenredante y alisante progresivo sin enjuague.",
+        tagline:
+          "Desenredante y alisante progresivo · Sin enjuague (leave-in)",
+        fullDescription:
+          "Spray desenredante sin enjuague (leave-in) que facilita el proceso de grooming al lubricar la hebra, neutralizar la carga estática y aportar un alisado óptico/mecánico progresivo mediante lubricación y cepillado. Reduce el quiebre del pelo y el frizz, dejando el pelaje suave, manejable y brillante tanto en húmedo como en seco.",
+        usageMode:
+          "Pulverizar a una distancia de 20 a 30 cm sobre el manto seco o húmedo, enfocando las zonas con nudos o esteras. Dejar actuar entre 15 y 30 segundos, masajear suavemente y cepillar desde las puntas hacia la raíz. No requiere enjuague.",
+        storage:
+          "Mantener el envase bien cerrado en lugar fresco y seco (< 30 °C), protegido de la luz solar directa.",
+        precautions:
+          "Uso externo veterinario. Evitar contacto directo con ojos, nariz y mucosas. Si se aplicaron pipetas antipulgas (spot-on), esperar de 24 a 48 h antes de pulverizar directamente en la zona dorsal. Mantener fuera del alcance de los niños.",
+        presentations: [
+          {
+            label: "120 mL (atomizador)",
+            container: "Botella blanco mate",
+            closure: "Válvula atomizadora spray fina",
+            segment: "Reventa hogar y mantenimiento",
+          },
+          {
+            label: "500 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Salones de grooming (mesón)",
+          },
+          {
+            label: "1.000 mL (gatillo)",
+            container: "Botella blanco mate",
+            closure: "Gatillo pulverizador fino",
+            segment: "Estéticas alto flujo y recarga",
+          },
+        ],
+      },
+      {
         id: "muffy-pet-shampoo-clore",
         name: "MuFFY · Pet Shampoo CLORÉ (Próximamente)",
         description:
@@ -1393,6 +1593,62 @@ export const DISTRIBUTION_LINES: DistributionLine[] = [
             container: "Frasco blanco mate perlado",
             closure: "Bomba dosificadora champán-dorado",
             segment: "Reventa boutique y mesón de grooming",
+          },
+        ],
+      },
+      {
+        id: "muffy-color-powder-chroma",
+        name: "MuFFY · Color Powder CHROMA (5 Tonos) (Próximamente)",
+        description:
+          "Próximamente: pigmento en polvo de aplicación en seco para acentuar el color natural y aportar textura al pelaje sin alterar su estructura. 100 % reversible con el lavado habitual. Tonos: Negro, Gris, Marrón, Marrón oscuro y Marrón claro.",
+        formats: "Pote 100 g (por confirmar) · 5 tonos",
+        whatsappMessage:
+          "Hola, quiero información sobre el próximo lanzamiento MuFFY · Color Powder CHROMA (5 Tonos) de INTERA (pote 100 g por confirmar).",
+        image: "/assets/aistudio/image_3592e783.png",
+        imageAlt:
+          "MuFFY Color Powder CHROMA tono Marrón en pote blanco mate de 100 g con tapa rosca dorada y banda marrón",
+        imageCaption:
+          "Referencia visual (próximamente): tono Marrón en pote boca ancha de 100 g (peso neto por confirmar) con tapa rosca dorada. Gama de 5 tonos.",
+        tagline:
+          "Pigmento en polvo temporal en seco · 5 tonos (próximamente)",
+        fullDescription:
+          "Pigmento en polvo temporal de aplicación en seco en etapa de prelanzamiento (próximamente), diseñado para acentuar el color natural y aportar textura y volumen al pelaje sin alterar la estructura del pelo. De cobertura modulable sobre pelo y piel con cepillo de cerdas naturales, y 100 % reversible con el lavado habitual. Proyectado en 5 tonos: Negro, Gris, Marrón, Marrón oscuro y Marrón claro.",
+        usageMode:
+          "Peinar el área para retirar nudos. Tomar una pequeña cantidad de polvo con un cepillo o brocha de cerdas naturales, aplicar insistiendo en raíces o zonas a intensificar y retirar el exceso cepillando suavemente. Se elimina completamente con el lavado habitual.",
+        storage:
+          "Conservar en su envase hermético bien cerrado, en lugar fresco y seco (< 30 °C), protegido de la humedad.",
+        precautions:
+          "Uso externo veterinario. Aplicar en área ventilada evitando inhalación directa, contacto con ojos, nariz, boca y hocico (especial precaución en razas braquicéfalas). Proteger ropa y mesas claras durante la aplicación. Mantener fuera del alcance de niños.",
+        presentations: [
+          {
+            label: "Negro · 100 g",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada",
+            segment: "Grooming y exposición (por confirmar)",
+          },
+          {
+            label: "Marrón · 100 g",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada",
+            segment: "Tono ilustrado en empaque (por confirmar)",
+          },
+          {
+            label: "Gris · 100 g",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada",
+            segment: "Grooming y exposición (por confirmar)",
+          },
+          {
+            label: "Marrón oscuro · 100 g",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada",
+            segment: "Grooming y exposición (por confirmar)",
+          },
+          {
+            label: "Marrón claro · 100 g",
+            container: "Pote boca ancha blanco mate",
+            closure: "Tapa rosca dorada",
+            segment: "Grooming y exposición (por confirmar)",
           },
         ],
       },
